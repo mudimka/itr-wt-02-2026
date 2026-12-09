@@ -1,6 +1,7 @@
-from collections.abc import Mapping, Iterable
+from collections.abc import Iterable, Mapping
 
 from blog.exceptions import ArgumentException
+
 
 class Arguments:
     def __init__(self, arguments: Mapping[object, object]) -> None:
@@ -25,8 +26,12 @@ class Arguments:
 
         return Arguments(arguments)
 
-    def get(self, name: str):
-        if name not in self._arguments:
-            raise  ArgumentException(f"No such argument: {name}")
+    def get(self, name: str, default: str | None = None) -> str | None:
+        if name in self._arguments:
+            return self._arguments[name]
 
-        return self._arguments[name]
+        # `is not None`, а не `if default:`: пустая строка "" тоже допустимое значение по умолчанию
+        if default is not None:
+            return default
+
+        raise ArgumentException(f"No such argument: {name}")
