@@ -25,6 +25,7 @@ def test_it_returns_error_response_if_no_username_provided() -> None:
         "reason": "No such query param in the request: username",
     }
 
+
 def test_it_returns_error_response_if_user_not_found() -> None:
     action = FindByUsername(make_repository())
 

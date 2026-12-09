@@ -16,8 +16,11 @@ class CreateUser(Action):
         try:
             user = User(
                 UUID.random(),
-                request.json_body_field("username"),
-                Name(request.json_body_field("first_name"), request.json_body_field("last_name")),
+                request.json_body_str_field("username"),
+                Name(
+                    request.json_body_str_field("first_name"),
+                    request.json_body_str_field("last_name"),
+                ),
             )
         except HttpException as error:
             return ErrorResponse(str(error))

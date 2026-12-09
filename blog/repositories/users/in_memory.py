@@ -1,7 +1,7 @@
 from blog.exceptions import UserNotFoundException
 from blog.repositories.users.interface import UsersRepository
-from blog.uuid import UUID
 from blog.user import User
+from blog.uuid import UUID
 
 
 class InMemoryUsersRepository(UsersRepository):
@@ -21,3 +21,8 @@ class InMemoryUsersRepository(UsersRepository):
             if user.username == username:
                 return user
         raise UserNotFoundException(f"User not found: {username}")
+
+    def delete(self, uuid: UUID) -> None:
+        if uuid not in self._users:
+            raise UserNotFoundException(f"User not found: {uuid}")
+        del self._users[uuid]
