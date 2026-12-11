@@ -6,11 +6,11 @@ from blog.http.request import Request
 
 
 def make_request(
-        method: str = "GET",
-        path: str = "/",
-        query: str = "",
-        body: object = None,
-        headers: dict[str, str] | None = None,
+    method: str = "GET",
+    path: str = "/",
+    query: str = "",
+    body: object = None,
+    headers: dict[str, str] | None = None,
 ) -> Request:
     if body is None:
         raw = b""

@@ -7,6 +7,7 @@ from blog.repositories.users.sqlite import SqliteUsersRepository
 
 BASE_DIR = Path(__file__).parent
 
+
 def build_container() -> DIContainer:
     container = DIContainer()
 

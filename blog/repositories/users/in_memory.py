@@ -1,7 +1,7 @@
 from blog.exceptions import UserNotFoundException
 from blog.repositories.users.interface import UsersRepository
-from blog.uuid import UUID
 from blog.user import User
+from blog.uuid import UUID
 
 
 class InMemoryUsersRepository(UsersRepository):

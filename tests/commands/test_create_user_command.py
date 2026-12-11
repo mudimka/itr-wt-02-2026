@@ -2,7 +2,7 @@ import pytest
 
 from blog.commands.arguments import Arguments
 from blog.commands.create_user_command import CreateUserCommand
-from blog.exceptions import CommandException, UserNotFoundException, ArgumentException
+from blog.exceptions import ArgumentException, CommandException, UserNotFoundException
 from blog.repositories.users.dummy import DummyUsersRepository
 from blog.repositories.users.interface import UsersRepository
 from blog.user import User
@@ -29,17 +29,20 @@ def test_it_throws_an_exception_when_user_already_exists() -> None:
     with pytest.raises(CommandException, match="User already exists: Ivan"):
         command.handle(Arguments({"username": "Ivan"}))
 
+
 def test_it_requires_first_name() -> None:
     command = CreateUserCommand(EmptyUsersRepository())
 
     with pytest.raises(ArgumentException, match="No such argument: first_name"):
         command.handle(Arguments({"username": "Ivan", "last_name": "Ivanov"}))
 
+
 def test_it_requires_last_name() -> None:
     command = CreateUserCommand(EmptyUsersRepository())
 
     with pytest.raises(ArgumentException, match="No such argument: last_name"):
         command.handle(Arguments({"username": "Ivan", "first_name": "Ivan"}))
+
 
 def test_it_save_user_to_repository() -> None:
     repository = EmptyUsersRepository()

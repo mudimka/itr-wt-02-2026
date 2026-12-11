@@ -1,10 +1,10 @@
 import sqlite3
 
 from blog.exceptions import UserNotFoundException
+from blog.person.name import Name
 from blog.repositories.users.interface import UsersRepository
 from blog.user import User
 from blog.uuid import UUID
-from blog.person.name import Name
 
 
 class SqliteUsersRepository(UsersRepository):
@@ -24,8 +24,8 @@ class SqliteUsersRepository(UsersRepository):
                 "uuid": str(user.uuid),
                 "username": user.username,
                 "first_name": user.name.first_name,
-                "last_name": user.name.last_name
-            }
+                "last_name": user.name.last_name,
+            },
         )
         self._connection.commit()
 
@@ -34,9 +34,7 @@ class SqliteUsersRepository(UsersRepository):
             """
             SELECT uuid, username, first_name, last_name FROM users WHERE uuid = :uuid
             """,
-            {
-                "uuid": str(uuid)
-            }
+            {"uuid": str(uuid)},
         )
         return self._fetch_user(cursor, str(uuid))
 
@@ -45,9 +43,7 @@ class SqliteUsersRepository(UsersRepository):
             """
             SELECT uuid, username, first_name, last_name FROM users WHERE username = :username
             """,
-            {
-                "username": username
-            }
+            {"username": username},
         )
         return self._fetch_user(cursor, username)
 

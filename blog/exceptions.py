@@ -1,20 +1,30 @@
 class AppException(Exception):
     """Базовый класс"""
 
+
 class InvalidArgumentException(AppException):
     pass
+
 
 class UserNotFoundException(AppException):
     pass
 
+
 class ArgumentException(AppException):
     pass
+
 
 class CommandException(AppException):
     pass
 
+
 class HttpException(AppException):
     pass
 
+
 class NotFoundException(AppException):
+    pass
+
+
+class CircularDependencyException(NotFoundException):
     pass
